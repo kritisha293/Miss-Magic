@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E142D"/>
+      <stop offset="100%" stop-color="#080D20"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg6)"/>
+  <rect x="28" y="28" width="544" height="664" stroke="#D5B16D" stroke-opacity="0.4" stroke-width="1.5"/>
+  <polygon points="300,190 322,252 388,252 335,292 355,355 300,317 245,355 265,292 212,252 278,252" stroke="#FFE3A1" stroke-opacity="0.7" stroke-width="1.8" fill="#D5B16D" fill-opacity="0.15"/>
+  <circle cx="300" cy="278" r="108" stroke="#B8DFFF" stroke-opacity="0.24" stroke-dasharray="5 7"/>
+  <text x="300" y="455" text-anchor="middle" fill="#D5B16D" font-family="Georgia, serif" font-size="22" letter-spacing="4">MEMORY FRAME VI</text>
+  <text x="300" y="495" text-anchor="middle" fill="#B8DFFF" fill-opacity="0.75" font-family="Georgia, serif" font-size="15">Awaiting Your Photograph</text>
+  <text x="300" y="530" text-anchor="middle" fill="#F6EEDC" fill-opacity="0.5" font-family="sans-serif" font-size="12">Update in src/config/birthdayConfig.ts</text>
+</svg>

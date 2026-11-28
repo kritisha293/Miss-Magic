@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101B38"/>
+      <stop offset="100%" stop-color="#080D20"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#FFE3A1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#080D20" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg1)"/>
+  <rect width="600" height="720" fill="url(#glow1)"/>
+  <rect x="28" y="28" width="544" height="664" stroke="#D5B16D" stroke-opacity="0.4" stroke-width="1.5"/>
+  <rect x="40" y="40" width="520" height="640" stroke="#D5B16D" stroke-opacity="0.2" stroke-dasharray="4 6"/>
+  <circle cx="300" cy="270" r="95" stroke="#D5B16D" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="300" cy="270" r="72" stroke="#B8DFFF" stroke-opacity="0.3" stroke-dasharray="3 5"/>
+  <path d="M300 205 L312 252 L358 265 L312 278 L300 325 L288 278 L242 265 L288 252 Z" fill="#D5B16D" fill-opacity="0.7"/>
+  <circle cx="150" cy="140" r="2.5" fill="#FFE3A1"/>
+  <circle cx="460" cy="175" r="2" fill="#B8DFFF"/>
+  <circle cx="430" cy="410" r="2.5" fill="#FFE3A1"/>
+  <circle cx="170" cy="440" r="2" fill="#D5B16D"/>
+  <text x="300" y="455" text-anchor="middle" fill="#D5B16D" font-family="Georgia, serif" font-size="22" letter-spacing="4">MEMORY FRAME I</text>
+  <text x="300" y="495" text-anchor="middle" fill="#B8DFFF" fill-opacity="0.75" font-family="Georgia, serif" font-size="15">Awaiting Your Photograph</text>
+  <text x="300" y="530" text-anchor="middle" fill="#F6EEDC" fill-opacity="0.5" font-family="sans-serif" font-size="12">Update in src/config/birthdayConfig.ts</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171934"/>
+      <stop offset="100%" stop-color="#080D20"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg5)"/>
+  <rect x="28" y="28" width="544" height="664" stroke="#D5B16D" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M210 315 L245 235 L300 275 L355 235 L390 315 Z" stroke="#D5B16D" stroke-width="2" fill="#D5B16D" fill-opacity="0.16"/>
+  <circle cx="245" cy="222" r="6" fill="#FFE3A1"/>
+  <circle cx="300" cy="260" r="6" fill="#B8DFFF"/>
+  <circle cx="355" cy="222" r="6" fill="#FFE3A1"/>
+  <text x="300" y="455" text-anchor="middle" fill="#D5B16D" font-family="Georgia, serif" font-size="22" letter-spacing="4">MEMORY FRAME V</text>
+  <text x="300" y="495" text-anchor="middle" fill="#B8DFFF" fill-opacity="0.75" font-family="Georgia, serif" font-size="15">Awaiting Your Photograph</text>
+  <text x="300" y="530" text-anchor="middle" fill="#F6EEDC" fill-opacity="0.5" font-family="sans-serif" font-size="12">Update in src/config/birthdayConfig.ts</text>
+</svg>
