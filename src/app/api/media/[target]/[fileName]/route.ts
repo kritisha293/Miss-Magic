@@ -84,7 +84,7 @@ export async function GET(
         "Accept-Ranges": "bytes",
         "Content-Length": String(end - start + 1),
         "Content-Type": contentType,
-        "Cache-Control": "no-store",
+        "Cache-Control": "private, max-age=300",
       },
     });
   }
@@ -99,7 +99,7 @@ export async function GET(
       "Accept-Ranges": "bytes",
       "Content-Length": String(fileSize),
       "Content-Type": contentType,
-      "Cache-Control": "no-store",
+      "Cache-Control": "private, max-age=300",
     },
   });
 }

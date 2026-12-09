@@ -1,3 +1,5 @@
+import { toSafeMediaUrl } from "@/lib/mediaUrl";
+
 /**
  * Downloads any photo or video directly to the visitor's PC or mobile device.
  */
@@ -7,7 +9,7 @@ export async function downloadMediaFile(
 ): Promise<void> {
   if (!src || typeof window === "undefined") return;
 
-  const encodedUrl = encodeURI(src);
+  const encodedUrl = toSafeMediaUrl(src);
   const rawBase = src.split("/").pop() || "miss-magic-memory";
   const extMatch = rawBase.match(/\.[a-z0-9]+$/i);
   const ext = extMatch ? extMatch[0] : "";

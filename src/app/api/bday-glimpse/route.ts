@@ -5,7 +5,7 @@ import {
   getMediaPublicUrl,
   IMAGE_EXTS,
   readCustomMetadata,
-  readDirFileNames,
+  readDirFileNamesNewestFirst,
   VIDEO_EXTS,
 } from "@/lib/mediaStorage";
 
@@ -25,8 +25,8 @@ export interface BdayGlimpseApiItem {
 
 export async function GET() {
   const dir = await ensureMediaDir("bday_glimpse");
-  const files = await readDirFileNames(dir);
   const customMeta = await readCustomMetadata(dir);
+  const files = await readDirFileNamesNewestFirst(dir, customMeta);
 
   const items: BdayGlimpseApiItem[] = [];
   let counter = 1;

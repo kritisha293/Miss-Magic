@@ -10,7 +10,7 @@ import {
   getMediaPublicUrl,
   IMAGE_EXTS,
   readCustomMetadata,
-  readDirFileNames,
+  readDirFileNamesNewestFirst,
 } from "@/lib/mediaStorage";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +24,8 @@ const FRAME_CYCLE: FrameStyle[] = [
 
 export async function GET() {
   const dir = await ensureMediaDir("memories");
-  const files = (await readDirFileNames(dir)).filter(
+  const customMeta = await readCustomMetadata(dir);
+  const files = (await readDirFileNamesNewestFirst(dir, customMeta)).filter(
     (name) => !name.startsWith("placeholder-")
   );
   const presentFiles = new Set(files);
@@ -41,7 +42,6 @@ export async function GET() {
   const knownOriginalFiles = new Set(
     birthdayConfig.memories.items.map((item) => path.basename(item.imageSrc))
   );
-  const customMeta = await readCustomMetadata(dir);
 
   const extraItems: MemoryItem[] = [];
   let idx = baseItems.length + 1;
@@ -63,5 +63,5 @@ export async function GET() {
     idx += 1;
   }
 
-  return NextResponse.json({ items: [...baseItems, ...extraItems] });
+  return NextResponse.json({ items: [...extraItems, ...baseItems] });
 }

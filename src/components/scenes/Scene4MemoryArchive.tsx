@@ -14,6 +14,7 @@ import {
 import { birthdayConfig, MemoryItem } from "@/config/birthdayConfig";
 import { soundEngine } from "@/lib/soundEngine";
 import { downloadMediaFile } from "@/lib/downloadMedia";
+import { toSafeMediaUrl } from "@/lib/mediaUrl";
 
 export function Scene4MemoryArchive() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -220,7 +221,7 @@ export function Scene4MemoryArchive() {
                       {/* Frame Image */}
                       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md border border-[#D5B16D]/35 bg-[#0A1024]">
                         <Image
-                          src={encodeURI(item.imageSrc)}
+                          src={toSafeMediaUrl(item.imageSrc)}
                           alt={item.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 33vw"
@@ -360,7 +361,7 @@ export function Scene4MemoryArchive() {
 
               <div className="relative aspect-[4/5] w-full bg-[#080D20] md:w-1/2">
                 <Image
-                  src={encodeURI(selectedMemory.imageSrc)}
+                  src={toSafeMediaUrl(selectedMemory.imageSrc)}
                   alt={selectedMemory.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 400px"

@@ -34,6 +34,7 @@ import {
 import { birthdayConfig, ReelItem } from "@/config/birthdayConfig";
 import { soundEngine } from "@/lib/soundEngine";
 import { downloadMediaFile } from "@/lib/downloadMedia";
+import { toSafeMediaUrl } from "@/lib/mediaUrl";
 
 interface HeartBurst {
   id: number;
@@ -145,6 +146,8 @@ export function SceneReels() {
   const [scrubbingId, setScrubbingId] = useState<string | null>(null);
   const [isReelMuted, setIsReelMuted] = useState(true);
   const [bursts, setBursts] = useState<HeartBurst[]>([]);
+  const [mediaRetries, setMediaRetries] = useState<Record<string, number>>({});
+  const [failedMedia, setFailedMedia] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let active = true;
@@ -780,10 +783,42 @@ export function SceneReels() {
                 onScroll={handleScroll}
                 className="parchment-scroll h-full w-full snap-y snap-mandatory overflow-y-auto scroll-smooth"
               >
-                {visibleItems.map((item) => {
+                {visibleItems.map((item, idx) => {
                   const isLiked = Boolean(likedMap[item.id]);
                   const isPaused = Boolean(pausedMap[item.id]);
                   const displayLikes = item.initialLikes + (isLiked ? 1 : 0);
+                  const shouldRenderMedia = Math.abs(idx - activeIndex) <= 2;
+                  const retryAttempt = mediaRetries[item.id] ?? 0;
+                  const isMediaFailed = Boolean(failedMedia[item.id]);
+
+                  const handleMediaError = () => {
+                    if (retryAttempt < 2) {
+                      window.setTimeout(() => {
+                        setMediaRetries((prev) => ({
+                          ...prev,
+                          [item.id]: (prev[item.id] ?? 0) + 1,
+                        }));
+                      }, 650);
+                    } else {
+                      setFailedMedia((prev) => ({ ...prev, [item.id]: true }));
+                    }
+                  };
+
+                  const handleManualReload = (e: React.MouseEvent) => {
+                    e.stopPropagation();
+                    setFailedMedia((prev) => ({ ...prev, [item.id]: false }));
+                    setMediaRetries((prev) => ({
+                      ...prev,
+                      [item.id]: (prev[item.id] ?? 0) + 1,
+                    }));
+                  };
+
+                  const buildSrcWithRetry = (rawSrc: string) => {
+                    const safe = toSafeMediaUrl(rawSrc);
+                    if (retryAttempt <= 0) return safe;
+                    const sep = safe.includes("?") ? "&" : "?";
+                    return `${safe}${sep}r=${retryAttempt}`;
+                  };
 
                   return (
                     <div
@@ -793,37 +828,91 @@ export function SceneReels() {
                       className="relative flex h-full w-full snap-start snap-always flex-col justify-end overflow-hidden bg-[radial-gradient(ellipse_at_center,#1A2752_0%,#0B132B_60%,#050814_100%)] select-none"
                     >
                       {/* Video Clip OR Photo OR Placeholder */}
-                      {item.mediaType === "image" && item.imageSrc ? (
-                        <div className={mediaTransformClasses}>
-                          <Image
-                            src={encodeURI(item.imageSrc)}
-                            alt={item.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 760px"
-                            style={{
-                              transform:
-                                rotation !== 0
-                                  ? `rotate(${rotation}deg)`
-                                  : undefined,
-                            }}
-                            className={`transition-transform duration-300 ${
-                              isFullscreen || viewMode === "horizontal"
-                                ? "object-contain bg-black"
-                                : "object-cover"
-                            }`}
-                          />
+                      {!shouldRenderMedia && (item.imageSrc || item.videoSrc) ? (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <Sparkles className="h-8 w-8 animate-pulse text-[#FFE3A1]/40" />
                         </div>
+                      ) : item.mediaType === "image" && item.imageSrc ? (
+                        isMediaFailed ? (
+                          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#D5B16D]/50 bg-[#101B38]/80 text-[#FFE3A1]">
+                              <ImageIcon className="h-7 w-7" />
+                            </div>
+                            <p className="font-display mt-4 text-xs tracking-[0.18em] uppercase text-[#FFE3A1]">
+                              Could not load photo
+                            </p>
+                            <button
+                              type="button"
+                              onClick={handleManualReload}
+                              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#D5B16D]/60 bg-[#531C32] px-4 py-1.5 font-display text-[10px] uppercase tracking-[0.16em] text-[#FFE3A1] hover:border-[#FFE3A1] cursor-pointer"
+                            >
+                              <RefreshCw className="h-3 w-3" />
+                              <span>Tap to reload</span>
+                            </button>
+                          </div>
+                        ) : (
+                          <div className={mediaTransformClasses}>
+                            <Image
+                              src={buildSrcWithRetry(item.imageSrc)}
+                              alt={item.title}
+                              fill
+                              unoptimized
+                              decoding="async"
+                              sizes="(max-width: 768px) 100vw, 760px"
+                              onLoad={() => {
+                                if (failedMedia[item.id]) {
+                                  setFailedMedia((prev) => ({
+                                    ...prev,
+                                    [item.id]: false,
+                                  }));
+                                }
+                              }}
+                              onError={handleMediaError}
+                              style={{
+                                transform:
+                                  rotation !== 0
+                                    ? `rotate(${rotation}deg)`
+                                    : undefined,
+                              }}
+                              className={`transition-transform duration-300 ${
+                                isFullscreen || viewMode === "horizontal"
+                                  ? "object-contain bg-black"
+                                  : "object-cover"
+                              }`}
+                            />
+                          </div>
+                        )
                       ) : item.videoSrc ? (
+                        isMediaFailed ? (
+                          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#D5B16D]/50 bg-[#101B38]/80 text-[#FFE3A1]">
+                              <Video className="h-7 w-7" />
+                            </div>
+                            <p className="font-display mt-4 text-xs tracking-[0.18em] uppercase text-[#FFE3A1]">
+                              Could not load video
+                            </p>
+                            <button
+                              type="button"
+                              onClick={handleManualReload}
+                              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#D5B16D]/60 bg-[#531C32] px-4 py-1.5 font-display text-[10px] uppercase tracking-[0.16em] text-[#FFE3A1] hover:border-[#FFE3A1] cursor-pointer"
+                            >
+                              <RefreshCw className="h-3 w-3" />
+                              <span>Tap to reload</span>
+                            </button>
+                          </div>
+                        ) : (
                         <>
                           <video
                             ref={(el) => {
                               videoRefs.current[item.id] = el;
                             }}
-                            src={encodeURI(item.videoSrc)}
+                            src={buildSrcWithRetry(item.videoSrc)}
                             poster={item.posterSrc}
                             loop
                             playsInline
+                            preload={idx === activeIndex ? "auto" : "metadata"}
                             muted={isReelMuted}
+                            onError={handleMediaError}
                             onLoadedMetadata={(e) => {
                               const vid = e.currentTarget;
                               setProgressMap((prev) => ({
@@ -861,6 +950,7 @@ export function SceneReels() {
                             </div>
                           )}
                         </>
+                        )
                       ) : (
                         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
                           <motion.div

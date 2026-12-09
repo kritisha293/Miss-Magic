@@ -5,7 +5,7 @@ import {
   ensureMediaDir,
   getMediaPublicUrl,
   readCustomMetadata,
-  readDirFileNames,
+  readDirFileNamesNewestFirst,
   VIDEO_EXTS,
 } from "@/lib/mediaStorage";
 
@@ -13,7 +13,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const dir = await ensureMediaDir("memories");
-  const files = await readDirFileNames(dir);
+  const customMeta = await readCustomMetadata(dir);
+  const files = await readDirFileNamesNewestFirst(dir, customMeta);
   const presentFiles = new Set(files);
 
   const baseItems = birthdayConfig.reels.items
@@ -25,7 +26,6 @@ export async function GET() {
   const knownOriginalFiles = new Set(
     birthdayConfig.reels.items.map((item) => path.basename(item.videoSrc))
   );
-  const customMeta = await readCustomMetadata(dir);
 
   const extraItems: ReelItem[] = [];
   let idx = baseItems.length + 1;
@@ -48,5 +48,5 @@ export async function GET() {
     idx += 1;
   }
 
-  return NextResponse.json({ items: [...baseItems, ...extraItems] });
+  return NextResponse.json({ items: [...extraItems, ...baseItems] });
 }

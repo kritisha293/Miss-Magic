@@ -87,19 +87,15 @@ export async function POST(req: Request) {
         mediaType: isVideo ? "video" : "image",
       });
 
-      if (customTitle || customCaption) {
-        existingMeta.push({
-          fileName: safeName,
-          title: customTitle || undefined,
-          caption: customCaption || undefined,
-          uploadedAt: new Date().toISOString(),
-        });
-      }
+      existingMeta.push({
+        fileName: safeName,
+        title: customTitle || undefined,
+        caption: customCaption || undefined,
+        uploadedAt: new Date().toISOString(),
+      });
     }
 
-    if (customTitle || customCaption) {
-      await writeCustomMetadata(folderPath, existingMeta);
-    }
+    await writeCustomMetadata(folderPath, existingMeta);
 
     return NextResponse.json({
       success: true,
